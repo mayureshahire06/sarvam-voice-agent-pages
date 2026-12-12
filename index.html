@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101211">
-  <meta name="description" content="Start a voice conversation with the Sarvam AI agent.">
+  <meta name="description" content="Start a voice conversation with your AI voice agent.">
   <title>Sarvam Voice — Talk naturally</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,16 +31,7 @@
     .avatar svg { width: 22px; height: 22px; }
     .card-heading h2 { margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 17px; letter-spacing: -.03em; }
     .card-heading p { margin: 0; color: #929b93; font-size: 13px; }
-    label { display: block; margin: 18px 0 8px; color: #c3cbc4; font-size: 13px; font-weight: 600; }
-    input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #ffffff20; border-radius: 11px; outline: none; background: #111512; color: #f3f5f2; font: inherit; font-size: 14px; transition: border-color .2s, box-shadow .2s; }
-    input:focus { border-color: #c1f17c; box-shadow: 0 0 0 3px #c1f17c1c; }
-    input::placeholder { color: #646d65; }
-    .hint { margin: 8px 0 0; color: #7f8980; font-size: 12px; line-height: 1.55; }
-    button { width: 100%; min-height: 52px; margin-top: 23px; border: 0; border-radius: 12px; background: #c1f17c; color: #182312; font: 700 15px "DM Sans", sans-serif; cursor: pointer; transition: transform .18s, background .18s; }
-    button:hover { transform: translateY(-1px); background: #d0f69b; }
-    button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    #feedback { min-height: 20px; margin: 12px 0 0; color: #eab67d; font-size: 13px; }
-    #agent-slot { margin-top: 18px; }
+    #agent-slot { margin-top: 6px; }
     .privacy { max-width: 490px; margin: 22px auto 0; color: #778078; font-size: 12px; line-height: 1.6; text-align: center; }
     footer { display: flex; justify-content: center; gap: 7px; padding: 0 0 30px; color: #687169; font-size: 12px; }
     footer span { color: #c1f17c; }
@@ -60,60 +51,27 @@
     <main>
       <div class="eyebrow">A more natural conversation</div>
       <h1>Say hello to<br><span>your AI voice agent.</span></h1>
-      <p class="intro">Start a real-time voice conversation with Sarvam. Add your API credentials below, then tap to begin.</p>
+      <p class="intro">Start a real-time voice conversation with Sarvam. Tap the button below to begin.</p>
       <section class="call-card" aria-labelledby="card-title">
         <div class="card-heading">
           <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m4-15v12M8 8v8M4 10v4m16-4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
           <div><h2 id="card-title">Talk with Sarvam</h2><p>Voice conversation · Powered by Sarvam AI</p></div>
         </div>
-        <form id="setup-form">
-          <label for="api-key">Sarvam API key</label>
-          <input id="api-key" name="api-key" type="password" autocomplete="off" placeholder="Paste your API key" required>
-          <p class="hint">Your key is used only in this browser session and is never saved by this page.</p>
-          <label for="user-id">User ID</label>
-          <input id="user-id" name="user-id" type="text" autocomplete="off" value="guest" required>
-          <button type="submit">Set up voice agent</button>
-          <p id="feedback" role="status" aria-live="polite"></p>
-        </form>
-        <div id="agent-slot"></div>
-        <p class="privacy">Your API key is sent to Sarvam from your browser to start the agent. Only use this on a trusted device; never enter a key on a public or shared computer.</p>
+        <div id="agent-slot">
+          <sarvam-widget
+            api-key="<paste-your-key-here>"
+            app-id="Conversatio-48da7985-d109"
+            org-id="01a268fe-dd65-7ec0-94e7-61e1a92aa4fe"
+            workspace-id="01a268fe-dd6a-779d-8456-87472c27860a"
+            user-id="guest"
+            button-text="Begin call"
+            interaction-type="call">
+          </sarvam-widget>
+        </div>
+        <p class="privacy">A voice conversation starts in your browser. Speak naturally, and the agent will guide you.</p>
       </section>
     </main>
     <footer>Built with <span>♥</span> and Sarvam AI</footer>
   </div>
-  <script>
-    const form = document.getElementById('setup-form');
-    const apiKeyInput = document.getElementById('api-key');
-    const userIdInput = document.getElementById('user-id');
-    const slot = document.getElementById('agent-slot');
-    const feedback = document.getElementById('feedback');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const apiKey = apiKeyInput.value.trim();
-      const userId = userIdInput.value.trim();
-      if (!apiKey || !userId) return;
-      if (!customElements.get('sarvam-widget')) {
-        feedback.textContent = 'The voice widget did not load. Check your connection and refresh the page.';
-        return;
-      }
-
-      slot.replaceChildren();
-      const widget = document.createElement('sarvam-widget');
-      widget.setAttribute('api-key', apiKey);
-      widget.setAttribute('app-id', 'Conversatio-48da7985-d109');
-      widget.setAttribute('org-id', '01a268fe-dd65-7ec0-94e7-61e1a92aa4fe');
-      widget.setAttribute('workspace-id', '01a268fe-dd6a-779d-8456-87472c27860a');
-      widget.setAttribute('user-id', userId);
-      widget.setAttribute('button-text', 'Begin call');
-      widget.setAttribute('interaction-type', 'call');
-      widget.setAttribute('background-color', '#ffffff');
-      widget.setAttribute('foreground-color', '#ebebeb50');
-      widget.setAttribute('accent-color', '#000000');
-      slot.append(widget);
-      apiKeyInput.value = '';
-      feedback.textContent = 'Your voice agent is ready. Tap “Begin call” to start.';
-    });
-  </script>
 </body>
 </html>
